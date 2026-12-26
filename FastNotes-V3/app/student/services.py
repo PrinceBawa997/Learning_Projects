@@ -29,14 +29,12 @@ async def get_student_with_id(session:AsyncSession,student_id:int)->StudentOut:
         return student
 
 async def get_student_with_name(session:AsyncSession,student_name:StudentName):
-    async with async_session() as session:
         stmt=select(Student).where(Student.name==student_name.name)
         result = await session.execute(stmt)
         students= result.scalars().all()
         return students
 
 async def update_student(session:AsyncSession,student_id:int,new_student:StudentUpdate)->StudentOut:
-    async with async_session() as session:
         student= await session.get(Student,student_id)
         if student is None:
             raise HTTPException(status_code=404,detail="students not available")
@@ -47,7 +45,6 @@ async def update_student(session:AsyncSession,student_id:int,new_student:Student
         return student
 
 async def partially_update(session:AsyncSession,student_id:int,new_student:PartiallyStudentUpdate)->StudentOut:
-    async with async_session() as session:
         student= await session.get(Student,student_id)
         if student is None:
             raise HTTPException(status_code=404,detail="students not available")
@@ -60,7 +57,6 @@ async def partially_update(session:AsyncSession,student_id:int,new_student:Parti
         return student 
 
 async def delet_student(session:AsyncSession,student_id:int):
-    async with async_session() as session:
         student= await session.get(Student,student_id)
         if student is None:
             raise HTTPException(status_code=404,detail="students not available")

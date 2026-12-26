@@ -22,7 +22,6 @@ async def get_classes_data(session:AsyncSession):
         return classes
 
 async def update_classes(session:AsyncSession,class_id:int,new_class:ClassUpdatePartially):
-    async with async_session() as session:
         classes= await session.get(Class_tables,class_id)
         if not classes :
             raise HTTPException(status_code=404,detail="classes is not available")
